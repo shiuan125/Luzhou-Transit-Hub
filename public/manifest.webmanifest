@@ -1,7 +1,7 @@
 {
   "id": "/",
-  "name": "蘆洲站下一班列車",
-  "short_name": "蘆洲班次",
+  "name": "蘆洲快捷",
+  "short_name": "蘆洲快捷",
   "description": "蘆洲站往南勢角站表定班次、下一班倒數與周邊 YouBike 車況。",
   "start_url": "/",
   "scope": "/",

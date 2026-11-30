@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#182b47">
   <meta name="description" content="蘆洲站往南勢角站下一班倒數，並查詢捷運蘆洲站及周邊 YouBike 即時車況。">
-  <title>蘆洲站班次與 YouBike 車況</title>
+  <title>蘆洲快捷</title>
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content="蘆洲班次">
+  <meta name="apple-mobile-web-app-title" content="蘆洲快捷">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23f4ba27'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23182b47' stroke-width='7'/%3E%3C/svg%3E">
   <style>
     :root{font-family:ui-sans-serif,system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif;color:#152339;background:#edf2f8;font-synthesis:none}
@@ -36,7 +36,7 @@
       .bike-card{padding:10px}.bike-featured-list{gap:5px}
       .bike-featured-row{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:1px 6px;align-items:center;min-height:64px;padding:7px 10px}
       .bike-featured-row .bike-nearby-top{grid-column:1;grid-row:1;display:block;min-width:0}.bike-featured-row .bike-nearby-top strong{display:block;font-size:13px;line-height:1.25}
-      .bike-featured-row .bike-nearby-top span,.bike-featured-address,.bike-featured-updated{display:none}
+      .bike-featured-row .bike-nearby-top span,.bike-featured-address{display:none}
       .bike-featured-row .bike-nearby-counts{display:none}
       .bike-featured-row .bike-featured-meta{grid-column:1;grid-row:2;margin:0;font-size:10px}
       .bike-featured-row .bike-mobile-types{grid-column:2;grid-row:1/3;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;color:#1d5b3b;text-align:center}.bike-mobile-types span{display:flex;flex-direction:column;align-items:center}.bike-mobile-types small{font-size:10px;font-weight:750;white-space:nowrap}.bike-mobile-types strong{font-size:23px;line-height:1.15;font-variant-numeric:tabular-nums}
@@ -764,7 +764,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     </section>
     </section>
     <section class="bike-section" id="bikes" aria-labelledby="bike-title" hidden>
-      <div class="bike-heading"><div><h1 id="bike-title">蘆洲站 YouBike 車況</h1><p>五個指定站點 · 資料約每 5 分鐘更新</p></div><button type="button" class="bike-refresh" id="bike-refresh">更新車況</button></div>
+      <div class="bike-heading"><div><h1 id="bike-title">蘆洲站 YouBike 車況</h1><p>五個指定站點 · 車況更新 <span id="bike-updated">--:--</span></p></div><button type="button" class="bike-refresh" id="bike-refresh">更新車況</button></div>
       <section class="bike-card" aria-label="五個指定站點 YouBike 車況"><div class="bike-featured-list" id="bike-featured-list" role="status"><div class="bike-empty">正在讀取站點資料…</div></div></section>
       <div class="bike-explore"><div class="bike-toolbar"><h3>五個站點地圖</h3></div><div class="bike-map" id="bike-map" aria-label="五個指定 YouBike 站點地圖"></div><p class="bike-note">地圖僅標示上方五站，實際車況以站點為準。資料來源：<a href="https://data.gov.tw/dataset/146969" target="_blank" rel="noopener">新北市政府交通局開放資料</a>。</p></div>
     </section>
@@ -1143,7 +1143,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     window.addEventListener("load",initializeLocation);
   </script>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
-  <script src="/bikes.js?v=18" defer></script>
+  <script src="/bikes.js?v=19" defer></script>
 </body>
 </html>
 

@@ -7,11 +7,12 @@
   const count = value => { const n = Number(value); return Number.isFinite(n) ? Math.max(0, n) : 0; };
   const nameOf = value => String(value ?? "").replace(/^YouBike\s*2\.0\s*[_＿-]?\s*/i, "").trim();
   const directions = station => `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${station.lat},${station.lng}`)}&travelmode=walking`;
-  const updatedAt = value => {
-    if (!value) return "未提供";
-    const digits = String(value).replace(/\D/g, "");
-    return digits.length < 12 ? String(value) : `${digits.slice(0, 4)}/${digits.slice(4, 6)}/${digits.slice(6, 8)} ${digits.slice(8, 10)}:${digits.slice(10, 12)}`;
+  // 新北市資料的更新時間（mday）轉成 yyyymmddhhmm 方便比較，格式不對就略過。
+  const updatedDigits = value => {
+    const digits = String(value ?? "").replace(/\D/g, "");
+    return digits.length >= 12 ? digits.slice(0, 12) : "";
   };
+  const todayDigits = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Taipei", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()).replace(/\D/g, "");
   const distance = (a, b) => {
     const rad = Math.PI / 180;
     const dLat = (a[0] - b[0]) * rad;
@@ -49,6 +50,7 @@
   let staleNotice = "";
   let visibleStations = [];
   let fetching = false;
+  let lastAttemptAt = 0;
   let map = null;
   let markers = [];
   let hasFittedBounds = false;
@@ -203,8 +205,20 @@
     });
   }
 
+  // 五個站的更新時間相同，統一顯示在標題下方；取最新的一筆，不是今天就加上日期。
+  function renderUpdated(byName) {
+    const latest = FEATURED_NAMES.map(name => updatedDigits(byName.get(name)?.updated)).filter(Boolean).sort().pop();
+    let text = "--:--";
+    if (latest) {
+      const time = `${latest.slice(8, 10)}:${latest.slice(10, 12)}`;
+      text = latest.slice(0, 8) === todayDigits() ? time : `${latest.slice(4, 6)}/${latest.slice(6, 8)} ${time}`;
+    }
+    $("bike-updated").textContent = text;
+  }
+
   function renderFeatured() {
     const byName = new Map(stations.map(station => [station.name, station]));
+    renderUpdated(byName);
     const names = [...FEATURED_NAMES];
     if (userPosition) names.sort((a, b) => {
       const first = byName.get(a), second = byName.get(b);
@@ -223,7 +237,7 @@
         <div class="bike-nearby-top"><strong>${safe(name)}</strong><span>步行導航 ↗</span></div>
         <p class="bike-featured-address">${safe(station.address || station.area)}${station.active ? "" : " · 暫停營運"}</p>
         <div class="bike-nearby-counts"><span>一般車 <b>${regular}</b> 台</span><span>電輔車 <b>${electric}</b> 台</span></div>
-        <p class="bike-featured-meta">可還 ${docks} 格<span class="bike-featured-updated"> · 更新：${safe(updatedAt(station.updated))}</span></p>
+        <p class="bike-featured-meta">可還 ${docks} 格</p>
         <div class="bike-mobile-types" aria-hidden="true"><span><small>一般車</small><strong>${regular}</strong></span><span><small>電輔車</small><strong>${electric}</strong></span></div>
       </a>`;
     }).join("");
@@ -240,12 +254,14 @@
     stations = [];
     staleNotice = "";
     $("bike-featured-list").innerHTML = `<div class="bike-empty">${safe(message)}，請稍後按「更新車況」重試。</div>`;
+    renderUpdated(new Map());
     drawMarkers([]);
   }
 
   async function refresh() {
     if (fetching) return;
     fetching = true;
+    lastAttemptAt = Date.now();
     $("bike-refresh").disabled = true;
     $("bike-refresh").textContent = "更新中…";
     const controller = new AbortController();
@@ -292,4 +308,11 @@
     if (stations.length && Date.now() - stationsFetchedAt > MAX_STALE_MS) showError("資料已超過 30 分鐘未更新");
   }, 60000);
   window.addEventListener("online", refresh);
+  // 手機鎖螢幕或切到別的 App 時計時器會暫停；切回來時資料超過 1 分鐘就馬上重抓。
+  // 10 秒內剛抓過就不再抓，避免快速切換時重複發請求。
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState !== "visible") return;
+    const dataOld = !stations.length || Date.now() - stationsFetchedAt > 60000;
+    if (dataOld && Date.now() - lastAttemptAt > 10000) refresh();
+  });
 })();
