@@ -1,5 +1,5 @@
-const CACHE_NAME = "luzhou-timetable-v37";
-const ASSETS = ["/", "/index.html", "/bikes.js?v=17", "/manifest.webmanifest", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/apple-touch-icon.png"];
+const CACHE_NAME = "luzhou-timetable-v38";
+const ASSETS = ["/", "/index.html", "/bikes.js?v=18", "/manifest.webmanifest", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/apple-touch-icon.png"];
 
 const BIKES_CACHE_KEY = "/bikes.js";
 const NAVIGATION_TIMEOUT_MS = 4000;

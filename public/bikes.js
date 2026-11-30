@@ -251,15 +251,17 @@
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 15000);
     try {
-      const response = await fetch(`${API}?t=${Date.now()}`, { cache: "no-store", signal: controller.signal });
+      // 不加時間戳參數：cache:"no-store" 已經避開瀏覽器快取，而固定網址才能讓 Vercel 的 CDN 快取共用。
+      const response = await fetch(API, { cache: "no-store", signal: controller.signal });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const payload = await response.json();
       const rows = Array.isArray(payload) ? payload : Array.isArray(payload.data) ? payload.data : Array.isArray(payload.records) ? payload.records : [];
       const fresh = rows.map(normalize).filter(Boolean);
       if (!fresh.length) throw new Error("沒有站點資料");
       // 伺服器回報的是資料年齡（秒），換算成手機時鐘上的取得時間。
-      const ageSeconds = Number(response.headers.get("X-Data-Age"));
-      const fetchedAt = Date.now() - (Number.isFinite(ageSeconds) ? ageSeconds * 1000 : 0);
+      // 回應若是從 CDN 快取送出，Age 標頭是它在快取裡放了幾秒，也要加進去。
+      const seconds = name => { const n = Number(response.headers.get(name)); return Number.isFinite(n) && n > 0 ? n : 0; };
+      const fetchedAt = Date.now() - (seconds("X-Data-Age") + seconds("Age")) * 1000;
       if (Date.now() - fetchedAt > MAX_STALE_MS) throw new Error("資料超過 30 分鐘");
       stations = fresh;
       stationsFetchedAt = fetchedAt;
