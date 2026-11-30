@@ -1,0 +1,1199 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#182b47">
+  <meta name="description" content="蘆洲站往南勢角站下一班倒數，並查詢捷運蘆洲站及周邊 YouBike 即時車況。">
+  <title>蘆洲站班次與 YouBike 車況</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="蘆洲班次">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23f4ba27'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23182b47' stroke-width='7'/%3E%3C/svg%3E">
+  <style>
+    :root{font-family:ui-sans-serif,system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif;color:#152339;background:#edf2f8;font-synthesis:none}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh}button{font:inherit}main{max-width:1080px;margin:auto;padding:28px 24px 56px}
+    .top{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:32px}.brand{display:flex;align-items:center;gap:14px}.line-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:#f4ba27;color:#17283d;font-size:29px;font-weight:800;line-height:1}.brand-name{font-size:15px;font-weight:700;letter-spacing:.04em}.brand-sub{font-size:14px;color:#62728a;margin-top:2px}.clock{text-align:right;font-variant-numeric:tabular-nums}.clock-row{display:flex;align-items:center;justify-content:flex-end;gap:5px}.clock-time{font-size:22px;font-weight:750}.clock-zone{color:#62728a;font-size:13px;margin-top:2px}.location-indicator{display:inline-flex;color:#1d5b3b}.location-indicator[data-location-state="error"]{color:#c43333}.location-indicator svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    [hidden]{display:none!important}.title-row{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    h1{font-size:clamp(27px,4vw,44px);line-height:1.2;letter-spacing:-.035em;margin:0 0 8px}.route-switch{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.route-switch button{border:1px solid #cbd6e3;background:#fff;color:#40536d;border-radius:12px;min-height:42px;padding:9px 14px;font-size:14px;font-weight:750;white-space:nowrap;cursor:pointer}.route-switch button[aria-pressed="true"]{border-color:#172b48;background:#172b48;color:#fff}.route-switch button:focus-visible,.segmented button:focus-visible,.buffer-bar button:focus-visible,.buffer-custom input:focus-visible{outline:3px solid #d5a521;outline-offset:3px}
+    .buffer-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 22px}.buffer-label{font-size:13px;font-weight:750;color:#52637b;margin-right:4px;white-space:nowrap}.buffer-presets{display:flex;flex-wrap:wrap;gap:6px}.buffer-bar button{border:1px solid #cbd6e3;background:#fff;color:#40536d;border-radius:10px;min-height:34px;padding:5px 11px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}.buffer-bar button[aria-pressed="true"]{border-color:#172b48;background:#172b48;color:#fff}.buffer-custom{display:inline-flex;align-items:center;gap:4px;border:1px solid #cbd6e3;background:#fff;color:#40536d;border-radius:10px;min-height:34px;padding:3px 9px;font-size:13px;font-weight:700}.buffer-custom[data-active="true"]{border-color:#172b48;box-shadow:0 0 0 1px #172b48;color:#172b48}.buffer-custom input{width:42px;border:0;background:transparent;color:inherit;font:inherit;font-weight:750;text-align:center;font-variant-numeric:tabular-nums;padding:0;-moz-appearance:textfield}.buffer-custom input::-webkit-outer-spin-button,.buffer-custom input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+    .board{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(280px,1fr);gap:18px;align-items:start}.next-card{background:#172b48;color:#fff;border-radius:20px;padding:26px 30px;box-shadow:0 16px 38px #162b4826}.tight-alert{background:rgba(255,107,107,.16);border:1px solid rgba(255,128,128,.45);color:#ffd8d8;border-radius:12px;padding:10px 13px;margin:0 0 16px;font-size:13px;line-height:1.45;font-weight:650}.tight-alert strong{color:#fff;font-variant-numeric:tabular-nums}.eyebrow{font-size:13px;letter-spacing:.09em;font-weight:750;color:#bdcbe0}.main-departure{display:flex;align-items:baseline;flex-wrap:wrap;gap:10px 12px;margin-top:12px}.depart-time{font-size:clamp(62px,8vw,88px);font-weight:800;letter-spacing:-.07em;line-height:1;font-variant-numeric:tabular-nums}.day-tag{font-size:14px;color:#d2dfef}.departure-meta{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:12px}.depart-sub{font-size:14px;color:#d2dfef;font-variant-numeric:tabular-nums}.depart-sub strong{color:#fff;font-weight:750}.status-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:750;letter-spacing:.02em;white-space:nowrap}.status-pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}.status-pill[data-urgency="ok"]{background:rgba(246,195,73,.16);color:#f6c349}.status-pill[data-urgency="warn"]{background:rgba(255,159,67,.2);color:#ffbe76}.status-pill[data-urgency="urgent"]{background:rgba(255,107,107,.22);color:#ff9e9e}.countdown-row{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-top:18px;padding-top:15px;border-top:1px solid #58708c}.countdown-label{font-size:14px;color:#c5d4e8}.countdown{font-size:clamp(26px,3vw,36px);font-weight:760;color:#f6c349;line-height:1.1;font-variant-numeric:tabular-nums;text-align:right}.countdown[data-urgency="warn"]{color:#ff9f43}.countdown[data-urgency="urgent"]{color:#ff6b6b}.countdown small{font-size:15px;font-weight:600;margin-left:4px}.exact{font-size:13px;color:#c5d4e8;text-align:right;margin-top:5px;font-variant-numeric:tabular-nums}
+    .side{background:#fff;border:1px solid #dce5ef;border-radius:24px;padding:28px;box-shadow:0 10px 30px #233b580a}.side-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:18px}.side-heading{font-size:16px;font-weight:750;white-space:nowrap}.following{list-style:none;padding:0;margin:0}.following li{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid #e7edf4;padding:15px 0;font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}.following li:first-child{border-top:0}.following-left{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px}.following-depart{font-size:12px;font-weight:650;color:#687991}.following span:last-child{color:#63748b;font-size:14px;font-weight:600;white-space:nowrap}.segmented{display:inline-flex;flex-shrink:0;gap:2px;padding:3px;background:#eef2f7;border-radius:10px}.segmented button{border:0;background:transparent;border-radius:8px;padding:6px 9px;color:#52637b;font-size:12px;font-weight:700;cursor:pointer;min-height:34px}.segmented button[aria-pressed="true"]{background:#fff;color:#172b48;box-shadow:0 2px 7px #1e36551c}
+    .following-more{border-top:1px solid #e7edf4}.following-more summary{cursor:pointer;list-style:none;padding:11px 0 15px;color:#1d5b3b;font-size:13px;font-weight:750}.following-more summary::-webkit-details-marker{display:none}.following-more summary::after{content:"⌄";display:inline-block;margin-left:7px}.following-more[open] summary::after{transform:rotate(180deg)}.following-more .expanded-label{display:none}.following-more[open] .collapsed-label{display:none}.following-more[open] .expanded-label{display:inline}.following-more .following li:first-child{border-top:1px solid #e7edf4}
+    .schedule-section{margin-top:18px;border-top:1px solid #e7edf4;padding-top:8px}.schedule-section summary{display:flex;align-items:center;justify-content:space-between;min-height:44px;cursor:pointer;list-style:none;color:#172b48;font-size:16px;font-weight:750}.schedule-section summary::-webkit-details-marker{display:none}.schedule-section summary::after{content:"⌄";font-size:18px;color:#63748b}.schedule-section[open] summary::after{transform:rotate(180deg)}.schedule-caption{font-size:13px;color:#65768d;line-height:1.4;margin:2px 0 12px}.schedule-card{background:#fff;border:1px solid #dce5ef;border-radius:16px;overflow:hidden}.schedule-row{display:grid;grid-template-columns:57px 1fr;align-items:center;min-height:57px;border-top:1px solid #edf1f6}.schedule-row:first-child{border-top:0}.hour{align-self:stretch;display:flex;align-items:center;justify-content:center;background:#f3f6fa;font-size:18px;font-weight:800;font-variant-numeric:tabular-nums}.minutes{display:flex;flex-wrap:wrap;gap:5px;padding:9px}.minute{display:grid;place-items:center;min-width:34px;height:34px;padding:0 7px;border-radius:8px;font-size:15px;font-weight:650;font-variant-numeric:tabular-nums}.minute.upcoming{background:#f9cc5b;color:#142842}.minute.tight{background:#fde4e2;color:#a92e2a}.minute.past{color:#9aa7b8}.minute.normal{color:#33455e}.legend{display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-size:13px;color:#63748b;margin-top:12px}.legend-item{display:inline-flex;align-items:center;gap:7px}.legend i{display:block;width:15px;height:15px;background:#f9cc5b;border-radius:4px}.legend i.tight{background:#fde4e2;border:1px solid #f5b9b4}
+    .bike-section{margin-top:38px;scroll-margin-top:18px}.bike-heading{display:flex;align-items:end;justify-content:space-between;gap:14px;margin-bottom:16px}.bike-heading h2{font-size:26px;margin:0 0 4px;letter-spacing:-.025em}.bike-heading p{font-size:14px;line-height:1.5;margin:0;color:#62728a}.bike-refresh{border:0;border-radius:12px;min-height:44px;padding:11px 17px;background:#1d5b3b;color:#fff;font-size:14px;font-weight:750;white-space:nowrap;cursor:pointer}.bike-refresh:disabled{opacity:.55;cursor:wait}.bike-card{background:#fff;border:1px solid #dce5ef;border-radius:22px;padding:25px;box-shadow:0 10px 30px #233b580a}.bike-card h3{font-size:19px;margin:0 0 5px}.bike-nearby-row{display:block;text-decoration:none;color:inherit;border:1px solid #e3ece5;border-radius:13px;padding:12px 14px}.bike-nearby-row:hover{background:#f5faf6}.bike-nearby-top{display:flex;justify-content:space-between;gap:10px;align-items:start}.bike-nearby-top strong{font-size:15px}.bike-nearby-top span{font-size:12px;color:#67798d;white-space:nowrap}.bike-nearby-counts{display:flex;gap:14px;flex-wrap:wrap;color:#255d3e;font-size:13px;font-weight:700;margin-top:8px}.bike-nearby-counts b{font-size:16px}.bike-empty{font-size:14px;color:#687991;line-height:1.6;padding:16px 0}.bike-stale{grid-column:1/-1;font-size:13px;color:#a33b37;line-height:1.5;margin:0 0 4px}.bike-explore{margin-top:17px}.bike-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 12px}.bike-toolbar h3{font-size:20px;margin:0}.bike-map{height:480px;border-radius:19px;border:1px solid #dce5ef;background:#e7efe9;overflow:hidden}.bike-map .leaflet-container{height:100%}.bike-marker{display:grid;place-items:center;width:36px;height:36px;border:2px solid #fff;border-radius:12px;background:#1d5b3b;color:#fff;font-weight:800;font-size:13px;box-shadow:0 3px 10px #0003}.bike-marker.empty{background:#ad5b54}.bike-marker.main{width:42px;height:42px;background:#f4ba27;color:#172b48;border:3px solid #172b48}.bike-map-fallback{padding:24px;color:#355243;font-size:14px;line-height:1.6}.bike-note{font-size:13px;color:#687991;line-height:1.6;margin:12px 0 0}.bike-note a{color:#1d5b3b;text-underline-offset:3px}
+    .bike-featured-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.bike-featured-list>.bike-empty{grid-column:1/-1}.bike-featured-row{min-width:0}.bike-featured-row.unavailable{background:#fff7f6}.bike-featured-address,.bike-featured-meta{color:#687991;font-size:12px;line-height:1.5}.bike-featured-address{margin:6px 0 0}.bike-featured-meta{margin:10px 0 0}.bike-featured-row .bike-nearby-counts{margin-top:14px}.bike-nearby-top{flex-wrap:wrap}.bike-map{height:420px}
+    .bike-marker,.bike-marker.main{display:flex;flex-direction:column;justify-content:center;gap:1px;width:58px;height:44px;padding:2px 4px;text-align:center;font-size:10px;line-height:1.2;white-space:nowrap}.bike-marker span{display:block}.bike-marker b{font-size:12px;font-variant-numeric:tabular-nums}
+    .bike-mobile-types{display:none}
+    footer{font-size:13px;line-height:1.7;color:#687991;margin-top:34px}footer p{margin:0 0 4px}
+    @media(max-width:750px){main{padding:20px 16px 40px}.top{margin-bottom:29px}.board{grid-template-columns:1fr}.next-card{padding:22px 24px}.side{padding:24px}.depart-time{font-size:clamp(58px,15vw,76px)}.clock-time{font-size:19px}.brand-name{font-size:14px}.brand-sub{font-size:12px}.line-icon{width:43px;height:43px}}
+    @media(max-width:480px){.title-row{align-items:flex-start;flex-wrap:wrap}}
+    @media(max-width:850px){.bike-featured-list{grid-template-columns:repeat(2,minmax(0,1fr))}.bike-map{height:420px}}
+    @media(max-width:600px){.bike-heading{align-items:start;flex-wrap:wrap}.bike-refresh{width:100%}.bike-card{padding:20px}.bike-featured-list{grid-template-columns:1fr}.bike-map{height:330px}.bike-toolbar{align-items:start}}
+    @media(max-width:600px){
+      .bike-heading{align-items:center;flex-wrap:nowrap;gap:8px;margin-bottom:10px}.bike-heading h2{font-size:21px}.bike-heading p{font-size:11px}.bike-refresh{width:auto;min-height:38px;padding:8px 11px;font-size:12px}
+      .bike-card{padding:10px}.bike-featured-list{gap:5px}
+      .bike-featured-row{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:1px 6px;align-items:center;min-height:64px;padding:7px 10px}
+      .bike-featured-row .bike-nearby-top{grid-column:1;grid-row:1;display:block;min-width:0}.bike-featured-row .bike-nearby-top strong{display:block;font-size:13px;line-height:1.25}
+      .bike-featured-row .bike-nearby-top span,.bike-featured-address,.bike-featured-updated{display:none}
+      .bike-featured-row .bike-nearby-counts{display:none}
+      .bike-featured-row .bike-featured-meta{grid-column:1;grid-row:2;margin:0;font-size:10px}
+      .bike-featured-row .bike-mobile-types{grid-column:2;grid-row:1/3;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;color:#1d5b3b;text-align:center}.bike-mobile-types span{display:flex;flex-direction:column;align-items:center}.bike-mobile-types small{font-size:10px;font-weight:750;white-space:nowrap}.bike-mobile-types strong{font-size:23px;line-height:1.15;font-variant-numeric:tabular-nums}
+    }
+    @media(max-width:390px){.clock-zone{display:none}.brand{gap:8px}.top{gap:8px}.next-card{padding:20px}.depart-time{font-size:56px}.countdown{font-size:28px}.countdown-row{align-items:start}.exact{font-size:12px}.side-top{gap:6px}.side-heading{font-size:14px}.segmented button{padding:6px 7px;font-size:11px}.route-switch button{font-size:12px;padding:8px 10px;min-height:38px}}
+    .view-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;max-width:440px;padding:4px;margin:0 0 26px;background:#dfe7f0;border-radius:14px}.view-tabs button{border:0;border-radius:11px;min-height:44px;padding:9px 14px;background:transparent;color:#51637c;font-size:15px;font-weight:750;cursor:pointer}.view-tabs button[aria-pressed="true"]{background:#fff;color:#172b48;box-shadow:0 2px 8px #203b5b1a}.view-tabs button:focus-visible{outline:3px solid #d5a521;outline-offset:3px}.bike-section{margin-top:0}.bike-heading h1{font-size:26px;margin:0 0 4px;letter-spacing:-.025em}
+    .location-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:-12px 0 24px;color:#536780;font-size:13px;line-height:1.4}.location-row button{flex-shrink:0;border:1px solid #b8c7d9;border-radius:10px;background:#fff;color:#172b48;min-height:36px;padding:6px 11px;font-size:12px;font-weight:750;cursor:pointer}.location-row button:disabled{opacity:.6;cursor:wait}.location-row button:focus-visible{outline:3px solid #d5a521;outline-offset:3px}
+    .location-help{margin:-16px 0 24px;color:#65768d;font-size:12px;line-height:1.5}
+  </style>
+  <style id="leaflet-core">
+/* required styles */
+
+.leaflet-pane,
+.leaflet-tile,
+.leaflet-marker-icon,
+.leaflet-marker-shadow,
+.leaflet-tile-container,
+.leaflet-pane > svg,
+.leaflet-pane > canvas,
+.leaflet-zoom-box,
+.leaflet-image-layer,
+.leaflet-layer {
+	position: absolute;
+	left: 0;
+	top: 0;
+	}
+.leaflet-container {
+	overflow: hidden;
+	}
+.leaflet-tile,
+.leaflet-marker-icon,
+.leaflet-marker-shadow {
+	-webkit-user-select: none;
+	   -moz-user-select: none;
+	        user-select: none;
+	  -webkit-user-drag: none;
+	}
+/* Prevents IE11 from highlighting tiles in blue */
+.leaflet-tile::selection {
+	background: transparent;
+}
+/* Safari renders non-retina tile on retina better with this, but Chrome is worse */
+.leaflet-safari .leaflet-tile {
+	image-rendering: -webkit-optimize-contrast;
+	}
+/* hack that prevents hw layers "stretching" when loading new tiles */
+.leaflet-safari .leaflet-tile-container {
+	width: 1600px;
+	height: 1600px;
+	-webkit-transform-origin: 0 0;
+	}
+.leaflet-marker-icon,
+.leaflet-marker-shadow {
+	display: block;
+	}
+/* .leaflet-container svg: reset svg max-width decleration shipped in Joomla! (joomla.org) 3.x */
+/* .leaflet-container img: map is broken in FF if you have max-width: 100% on tiles */
+.leaflet-container .leaflet-overlay-pane svg {
+	max-width: none !important;
+	max-height: none !important;
+	}
+.leaflet-container .leaflet-marker-pane img,
+.leaflet-container .leaflet-shadow-pane img,
+.leaflet-container .leaflet-tile-pane img,
+.leaflet-container img.leaflet-image-layer,
+.leaflet-container .leaflet-tile {
+	max-width: none !important;
+	max-height: none !important;
+	width: auto;
+	padding: 0;
+	}
+
+.leaflet-container img.leaflet-tile {
+	/* See: https://bugs.chromium.org/p/chromium/issues/detail?id=600120 */
+	mix-blend-mode: plus-lighter;
+}
+
+.leaflet-container.leaflet-touch-zoom {
+	-ms-touch-action: pan-x pan-y;
+	touch-action: pan-x pan-y;
+	}
+.leaflet-container.leaflet-touch-drag {
+	-ms-touch-action: pinch-zoom;
+	/* Fallback for FF which doesn't support pinch-zoom */
+	touch-action: none;
+	touch-action: pinch-zoom;
+}
+.leaflet-container.leaflet-touch-drag.leaflet-touch-zoom {
+	-ms-touch-action: none;
+	touch-action: none;
+}
+.leaflet-container {
+	-webkit-tap-highlight-color: transparent;
+}
+.leaflet-container a {
+	-webkit-tap-highlight-color: rgba(51, 181, 229, 0.4);
+}
+.leaflet-tile {
+	filter: inherit;
+	visibility: hidden;
+	}
+.leaflet-tile-loaded {
+	visibility: inherit;
+	}
+.leaflet-zoom-box {
+	width: 0;
+	height: 0;
+	-moz-box-sizing: border-box;
+	     box-sizing: border-box;
+	z-index: 800;
+	}
+/* workaround for https://bugzilla.mozilla.org/show_bug.cgi?id=888319 */
+.leaflet-overlay-pane svg {
+	-moz-user-select: none;
+	}
+
+.leaflet-pane         { z-index: 400; }
+
+.leaflet-tile-pane    { z-index: 200; }
+.leaflet-overlay-pane { z-index: 400; }
+.leaflet-shadow-pane  { z-index: 500; }
+.leaflet-marker-pane  { z-index: 600; }
+.leaflet-tooltip-pane   { z-index: 650; }
+.leaflet-popup-pane   { z-index: 700; }
+
+.leaflet-map-pane canvas { z-index: 100; }
+.leaflet-map-pane svg    { z-index: 200; }
+
+.leaflet-vml-shape {
+	width: 1px;
+	height: 1px;
+	}
+.lvml {
+	behavior: url(#default#VML);
+	display: inline-block;
+	position: absolute;
+	}
+
+
+/* control positioning */
+
+.leaflet-control {
+	position: relative;
+	z-index: 800;
+	pointer-events: visiblePainted; /* IE 9-10 doesn't have auto */
+	pointer-events: auto;
+	}
+.leaflet-top,
+.leaflet-bottom {
+	position: absolute;
+	z-index: 1000;
+	pointer-events: none;
+	}
+.leaflet-top {
+	top: 0;
+	}
+.leaflet-right {
+	right: 0;
+	}
+.leaflet-bottom {
+	bottom: 0;
+	}
+.leaflet-left {
+	left: 0;
+	}
+.leaflet-control {
+	float: left;
+	clear: both;
+	}
+.leaflet-right .leaflet-control {
+	float: right;
+	}
+.leaflet-top .leaflet-control {
+	margin-top: 10px;
+	}
+.leaflet-bottom .leaflet-control {
+	margin-bottom: 10px;
+	}
+.leaflet-left .leaflet-control {
+	margin-left: 10px;
+	}
+.leaflet-right .leaflet-control {
+	margin-right: 10px;
+	}
+
+
+/* zoom and fade animations */
+
+.leaflet-fade-anim .leaflet-popup {
+	opacity: 0;
+	-webkit-transition: opacity 0.2s linear;
+	   -moz-transition: opacity 0.2s linear;
+	        transition: opacity 0.2s linear;
+	}
+.leaflet-fade-anim .leaflet-map-pane .leaflet-popup {
+	opacity: 1;
+	}
+.leaflet-zoom-animated {
+	-webkit-transform-origin: 0 0;
+	    -ms-transform-origin: 0 0;
+	        transform-origin: 0 0;
+	}
+svg.leaflet-zoom-animated {
+	will-change: transform;
+}
+
+.leaflet-zoom-anim .leaflet-zoom-animated {
+	-webkit-transition: -webkit-transform 0.25s cubic-bezier(0,0,0.25,1);
+	   -moz-transition:    -moz-transform 0.25s cubic-bezier(0,0,0.25,1);
+	        transition:         transform 0.25s cubic-bezier(0,0,0.25,1);
+	}
+.leaflet-zoom-anim .leaflet-tile,
+.leaflet-pan-anim .leaflet-tile {
+	-webkit-transition: none;
+	   -moz-transition: none;
+	        transition: none;
+	}
+
+.leaflet-zoom-anim .leaflet-zoom-hide {
+	visibility: hidden;
+	}
+
+
+/* cursors */
+
+.leaflet-interactive {
+	cursor: pointer;
+	}
+.leaflet-grab {
+	cursor: -webkit-grab;
+	cursor:    -moz-grab;
+	cursor:         grab;
+	}
+.leaflet-crosshair,
+.leaflet-crosshair .leaflet-interactive {
+	cursor: crosshair;
+	}
+.leaflet-popup-pane,
+.leaflet-control {
+	cursor: auto;
+	}
+.leaflet-dragging .leaflet-grab,
+.leaflet-dragging .leaflet-grab .leaflet-interactive,
+.leaflet-dragging .leaflet-marker-draggable {
+	cursor: move;
+	cursor: -webkit-grabbing;
+	cursor:    -moz-grabbing;
+	cursor:         grabbing;
+	}
+
+/* marker & overlays interactivity */
+.leaflet-marker-icon,
+.leaflet-marker-shadow,
+.leaflet-image-layer,
+.leaflet-pane > svg path,
+.leaflet-tile-container {
+	pointer-events: none;
+	}
+
+.leaflet-marker-icon.leaflet-interactive,
+.leaflet-image-layer.leaflet-interactive,
+.leaflet-pane > svg path.leaflet-interactive,
+svg.leaflet-image-layer.leaflet-interactive path {
+	pointer-events: visiblePainted; /* IE 9-10 doesn't have auto */
+	pointer-events: auto;
+	}
+
+/* visual tweaks */
+
+.leaflet-container {
+	background: #ddd;
+	outline-offset: 1px;
+	}
+.leaflet-container a {
+	color: #0078A8;
+	}
+.leaflet-zoom-box {
+	border: 2px dotted #38f;
+	background: rgba(255,255,255,0.5);
+	}
+
+
+/* general typography */
+.leaflet-container {
+	font-family: "Helvetica Neue", Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	font-size: 0.75rem;
+	line-height: 1.5;
+	}
+
+
+/* general toolbar styles */
+
+.leaflet-bar {
+	box-shadow: 0 1px 5px rgba(0,0,0,0.65);
+	border-radius: 4px;
+	}
+.leaflet-bar a {
+	background-color: #fff;
+	border-bottom: 1px solid #ccc;
+	width: 26px;
+	height: 26px;
+	line-height: 26px;
+	display: block;
+	text-align: center;
+	text-decoration: none;
+	color: black;
+	}
+.leaflet-bar a,
+.leaflet-control-layers-toggle {
+	background-position: 50% 50%;
+	background-repeat: no-repeat;
+	display: block;
+	}
+.leaflet-bar a:hover,
+.leaflet-bar a:focus {
+	background-color: #f4f4f4;
+	}
+.leaflet-bar a:first-child {
+	border-top-left-radius: 4px;
+	border-top-right-radius: 4px;
+	}
+.leaflet-bar a:last-child {
+	border-bottom-left-radius: 4px;
+	border-bottom-right-radius: 4px;
+	border-bottom: none;
+	}
+.leaflet-bar a.leaflet-disabled {
+	cursor: default;
+	background-color: #f4f4f4;
+	color: #bbb;
+	}
+
+.leaflet-touch .leaflet-bar a {
+	width: 30px;
+	height: 30px;
+	line-height: 30px;
+	}
+.leaflet-touch .leaflet-bar a:first-child {
+	border-top-left-radius: 2px;
+	border-top-right-radius: 2px;
+	}
+.leaflet-touch .leaflet-bar a:last-child {
+	border-bottom-left-radius: 2px;
+	border-bottom-right-radius: 2px;
+	}
+
+/* zoom control */
+
+.leaflet-control-zoom-in,
+.leaflet-control-zoom-out {
+	font: bold 18px 'Lucida Console', Monaco, monospace;
+	text-indent: 1px;
+	}
+
+.leaflet-touch .leaflet-control-zoom-in, .leaflet-touch .leaflet-control-zoom-out  {
+	font-size: 22px;
+	}
+
+
+/* layers control */
+
+.leaflet-control-layers {
+	box-shadow: 0 1px 5px rgba(0,0,0,0.4);
+	background: #fff;
+	border-radius: 5px;
+	}
+.leaflet-control-layers-toggle {
+	background-image: url(images/layers.png);
+	width: 36px;
+	height: 36px;
+	}
+.leaflet-retina .leaflet-control-layers-toggle {
+	background-image: url(images/layers-2x.png);
+	background-size: 26px 26px;
+	}
+.leaflet-touch .leaflet-control-layers-toggle {
+	width: 44px;
+	height: 44px;
+	}
+.leaflet-control-layers .leaflet-control-layers-list,
+.leaflet-control-layers-expanded .leaflet-control-layers-toggle {
+	display: none;
+	}
+.leaflet-control-layers-expanded .leaflet-control-layers-list {
+	display: block;
+	position: relative;
+	}
+.leaflet-control-layers-expanded {
+	padding: 6px 10px 6px 6px;
+	color: #333;
+	background: #fff;
+	}
+.leaflet-control-layers-scrollbar {
+	overflow-y: scroll;
+	overflow-x: hidden;
+	padding-right: 5px;
+	}
+.leaflet-control-layers-selector {
+	margin-top: 2px;
+	position: relative;
+	top: 1px;
+	}
+.leaflet-control-layers label {
+	display: block;
+	font-size: 13px;
+	font-size: 1.08333em;
+	}
+.leaflet-control-layers-separator {
+	height: 0;
+	border-top: 1px solid #ddd;
+	margin: 5px -10px 5px -6px;
+	}
+
+/* Default icon URLs */
+.leaflet-default-icon-path { /* used only in path-guessing heuristic, see L.Icon.Default */
+	background-image: url(images/marker-icon.png);
+	}
+
+
+/* attribution and scale controls */
+
+.leaflet-container .leaflet-control-attribution {
+	background: #fff;
+	background: rgba(255, 255, 255, 0.8);
+	margin: 0;
+	}
+.leaflet-control-attribution,
+.leaflet-control-scale-line {
+	padding: 0 5px;
+	color: #333;
+	line-height: 1.4;
+	}
+.leaflet-control-attribution a {
+	text-decoration: none;
+	}
+.leaflet-control-attribution a:hover,
+.leaflet-control-attribution a:focus {
+	text-decoration: underline;
+	}
+.leaflet-attribution-flag {
+	display: inline !important;
+	vertical-align: baseline !important;
+	width: 1em;
+	height: 0.6669em;
+	}
+.leaflet-left .leaflet-control-scale {
+	margin-left: 5px;
+	}
+.leaflet-bottom .leaflet-control-scale {
+	margin-bottom: 5px;
+	}
+.leaflet-control-scale-line {
+	border: 2px solid #777;
+	border-top: none;
+	line-height: 1.1;
+	padding: 2px 5px 1px;
+	white-space: nowrap;
+	-moz-box-sizing: border-box;
+	     box-sizing: border-box;
+	background: rgba(255, 255, 255, 0.8);
+	text-shadow: 1px 1px #fff;
+	}
+.leaflet-control-scale-line:not(:first-child) {
+	border-top: 2px solid #777;
+	border-bottom: none;
+	margin-top: -2px;
+	}
+.leaflet-control-scale-line:not(:first-child):not(:last-child) {
+	border-bottom: 2px solid #777;
+	}
+
+.leaflet-touch .leaflet-control-attribution,
+.leaflet-touch .leaflet-control-layers,
+.leaflet-touch .leaflet-bar {
+	box-shadow: none;
+	}
+.leaflet-touch .leaflet-control-layers,
+.leaflet-touch .leaflet-bar {
+	border: 2px solid rgba(0,0,0,0.2);
+	background-clip: padding-box;
+	}
+
+
+/* popup */
+
+.leaflet-popup {
+	position: absolute;
+	text-align: center;
+	margin-bottom: 20px;
+	}
+.leaflet-popup-content-wrapper {
+	padding: 1px;
+	text-align: left;
+	border-radius: 12px;
+	}
+.leaflet-popup-content {
+	margin: 13px 24px 13px 20px;
+	line-height: 1.3;
+	font-size: 13px;
+	font-size: 1.08333em;
+	min-height: 1px;
+	}
+.leaflet-popup-content p {
+	margin: 17px 0;
+	margin: 1.3em 0;
+	}
+.leaflet-popup-tip-container {
+	width: 40px;
+	height: 20px;
+	position: absolute;
+	left: 50%;
+	margin-top: -1px;
+	margin-left: -20px;
+	overflow: hidden;
+	pointer-events: none;
+	}
+.leaflet-popup-tip {
+	width: 17px;
+	height: 17px;
+	padding: 1px;
+
+	margin: -10px auto 0;
+	pointer-events: auto;
+
+	-webkit-transform: rotate(45deg);
+	   -moz-transform: rotate(45deg);
+	    -ms-transform: rotate(45deg);
+	        transform: rotate(45deg);
+	}
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+	background: white;
+	color: #333;
+	box-shadow: 0 3px 14px rgba(0,0,0,0.4);
+	}
+.leaflet-container a.leaflet-popup-close-button {
+	position: absolute;
+	top: 0;
+	right: 0;
+	border: none;
+	text-align: center;
+	width: 24px;
+	height: 24px;
+	font: 16px/24px Tahoma, Verdana, sans-serif;
+	color: #757575;
+	text-decoration: none;
+	background: transparent;
+	}
+.leaflet-container a.leaflet-popup-close-button:hover,
+.leaflet-container a.leaflet-popup-close-button:focus {
+	color: #585858;
+	}
+.leaflet-popup-scrolled {
+	overflow: auto;
+	}
+
+.leaflet-oldie .leaflet-popup-content-wrapper {
+	-ms-zoom: 1;
+	}
+.leaflet-oldie .leaflet-popup-tip {
+	width: 24px;
+	margin: 0 auto;
+
+	-ms-filter: "progid:DXImageTransform.Microsoft.Matrix(M11=0.70710678, M12=0.70710678, M21=-0.70710678, M22=0.70710678)";
+	filter: progid:DXImageTransform.Microsoft.Matrix(M11=0.70710678, M12=0.70710678, M21=-0.70710678, M22=0.70710678);
+	}
+
+.leaflet-oldie .leaflet-control-zoom,
+.leaflet-oldie .leaflet-control-layers,
+.leaflet-oldie .leaflet-popup-content-wrapper,
+.leaflet-oldie .leaflet-popup-tip {
+	border: 1px solid #999;
+	}
+
+
+/* div icon */
+
+.leaflet-div-icon {
+	background: #fff;
+	border: 1px solid #666;
+	}
+
+
+/* Tooltip */
+/* Base styles for the element that has a tooltip */
+.leaflet-tooltip {
+	position: absolute;
+	padding: 6px;
+	background-color: #fff;
+	border: 1px solid #fff;
+	border-radius: 3px;
+	color: #222;
+	white-space: nowrap;
+	-webkit-user-select: none;
+	-moz-user-select: none;
+	-ms-user-select: none;
+	user-select: none;
+	pointer-events: none;
+	box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+	}
+.leaflet-tooltip.leaflet-interactive {
+	cursor: pointer;
+	pointer-events: auto;
+	}
+.leaflet-tooltip-top:before,
+.leaflet-tooltip-bottom:before,
+.leaflet-tooltip-left:before,
+.leaflet-tooltip-right:before {
+	position: absolute;
+	pointer-events: none;
+	border: 6px solid transparent;
+	background: transparent;
+	content: "";
+	}
+
+/* Directions */
+
+.leaflet-tooltip-bottom {
+	margin-top: 6px;
+}
+.leaflet-tooltip-top {
+	margin-top: -6px;
+}
+.leaflet-tooltip-bottom:before,
+.leaflet-tooltip-top:before {
+	left: 50%;
+	margin-left: -6px;
+	}
+.leaflet-tooltip-top:before {
+	bottom: 0;
+	margin-bottom: -12px;
+	border-top-color: #fff;
+	}
+.leaflet-tooltip-bottom:before {
+	top: 0;
+	margin-top: -12px;
+	margin-left: -6px;
+	border-bottom-color: #fff;
+	}
+.leaflet-tooltip-left {
+	margin-left: -6px;
+}
+.leaflet-tooltip-right {
+	margin-left: 6px;
+}
+.leaflet-tooltip-left:before,
+.leaflet-tooltip-right:before {
+	top: 50%;
+	margin-top: -6px;
+	}
+.leaflet-tooltip-left:before {
+	right: 0;
+	margin-right: -12px;
+	border-left-color: #fff;
+	}
+.leaflet-tooltip-right:before {
+	left: 0;
+	margin-left: -12px;
+	border-right-color: #fff;
+	}
+
+/* Printing */
+
+@media print {
+	/* Prevent printers from removing background-images of controls. */
+	.leaflet-control {
+		-webkit-print-color-adjust: exact;
+		print-color-adjust: exact;
+		}
+	}
+
+</style>
+  <style>
+    .view-tabs svg{display:none;width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .route-swipe-hint{display:none;font-size:12px;color:#bdcbe0;margin-top:16px}
+    @media(max-width:750px){
+      main{padding-bottom:calc(116px + env(safe-area-inset-bottom,0px))}
+      .location-row{margin-top:0}
+      .next-card{touch-action:pan-y pinch-zoom}
+      .route-swipe-hint{display:block}
+      .view-tabs{
+        position:fixed;z-index:1100;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);
+        width:calc(100% - 32px);max-width:420px;height:76px;margin:0;padding:6px;gap:0;border-radius:38px;isolation:isolate;
+        background:linear-gradient(135deg,rgba(255,255,255,.30),rgba(245,249,255,.10) 48%,rgba(255,255,255,.22));
+        border:1px solid rgba(255,255,255,.62);
+        -webkit-backdrop-filter:blur(12px) saturate(160%);backdrop-filter:blur(12px) saturate(160%);
+        box-shadow:0 12px 36px rgba(30,51,76,.18),0 2px 8px rgba(30,51,76,.08),inset 0 1px 1px #fff,inset 0 -1px 1px rgba(255,255,255,.5);
+      }
+      .view-tabs::before{
+        content:"";position:absolute;z-index:-1;left:6px;top:6px;bottom:6px;width:calc(50% - 6px);border-radius:32px;
+        background:linear-gradient(150deg,rgba(255,255,255,.40),rgba(220,231,244,.18));
+        border:1px solid rgba(255,255,255,.60);box-shadow:0 3px 12px rgba(34,55,80,.10),inset 0 1px 0 #fff;
+        transition:transform .28s cubic-bezier(.22,.75,.25,1);
+      }
+      .view-tabs[data-view="bikes"]::before{transform:translateX(100%)}
+      .view-tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:62px;padding:5px 8px;border-radius:32px;font-size:11px;font-weight:650;color:#536276;transition:color .2s;-webkit-tap-highlight-color:transparent}
+      .view-tabs svg{display:block}
+      .view-tabs button[aria-pressed="true"]{background:transparent;box-shadow:none;color:#172b48}
+      .view-tabs #view-bikes[aria-pressed="true"]{color:#1d5b3b}
+      .view-tabs button:active svg{transform:scale(.92)}
+      .view-tabs button:focus-visible{outline:2px solid #172b48;outline-offset:-2px}
+    }
+    @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.view-tabs{background:#edf2f8}}
+    @media(prefers-reduced-motion:reduce){.view-tabs::before,.view-tabs button{transition:none}}
+    @media(prefers-reduced-transparency:reduce){.view-tabs{background:#edf2f8;-webkit-backdrop-filter:none;backdrop-filter:none}}
+    @media print{.view-tabs{display:none}}
+  </style>
+</head>
+<body>
+  <main id="swipe-surface">
+    <header class="top">
+      <div class="brand"><span class="line-icon" aria-hidden="true">O</span><div><div class="brand-name">中和新蘆線</div><div class="brand-sub" id="brand-route">蘆洲站 · 往南勢角</div></div></div>
+      <div class="clock" aria-live="off"><div class="clock-row"><span class="location-indicator" id="location-indicator" role="img" aria-label="已取得定位" title="已取得定位" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-4.4 7-11a7 7 0 1 0-14 0c0 6.6 7 11 7 11Z"/><circle cx="12" cy="11" r="2.5"/></svg></span><div class="clock-time" id="clock">--:--:--</div></div><div class="clock-zone">臺灣時間 UTC+8</div></div>
+    </header>
+    <nav class="view-tabs" id="view-tabs" data-view="metro" aria-label="查詢類別"><button type="button" id="view-metro" aria-pressed="true" aria-controls="metro-panel"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="15" rx="4"/><path d="M5 11h14M12 3v8M8 18l-2 3m10-3 2 3M8 21h8"/><path d="M8 14h1m6 0h1"/></svg><span>捷運班次</span></button><button type="button" id="view-bikes" aria-pressed="false" aria-controls="bikes"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="16.5" r="4"/><circle cx="18.5" cy="16.5" r="4"/><path d="m5.5 16.5 5-9 5 9h-10l6-6h5M9 7.5H6.5M18.5 16.5 15.5 5H13"/></svg><span>YouBike 車況</span></button></nav>
+    <div class="location-row" id="location-row"><span id="location-status" role="status" aria-live="polite">按「使用定位」並允許本網站取得位置</span><button type="button" id="location-button">使用定位</button></div>
+    <p class="location-help" id="location-help" hidden></p>
+    <section id="metro-panel" aria-label="捷運班次">
+    <div class="title-row"><h1>下一班列車</h1></div>
+    <div class="route-switch" role="group" aria-label="發車方向"><button type="button" id="route-luzhou" aria-pressed="true">蘆洲 → 南勢角</button><button type="button" id="route-zhongxiao" aria-pressed="false">忠孝新生 → 蘆洲</button></div>
+    <div class="buffer-bar" id="buffer-bar" role="group" aria-label="進站緩衝時間">
+      <span class="buffer-label">進站緩衝</span>
+      <div class="buffer-presets">
+        <button type="button" data-buffer="0" aria-pressed="false">0 分</button>
+        <button type="button" data-buffer="1" aria-pressed="false">1 分</button>
+        <button type="button" data-buffer="2" aria-pressed="true">2 分</button>
+        <button type="button" data-buffer="3" aria-pressed="false">3 分</button>
+        <button type="button" data-buffer="5" aria-pressed="false">5 分</button>
+      </div>
+      <label class="buffer-custom" id="buffer-custom-wrap" data-active="false"><span>自訂</span><input type="number" id="buffer-custom" min="0" max="30" step="1" inputmode="numeric" aria-label="自訂提前進站分鐘數"><span>分</span></label>
+    </div>
+    <section class="board" aria-label="下一班與後續班次">
+      <div class="next-card"><div class="tight-alert" id="tight-alert" role="status" hidden></div><div class="eyebrow" id="departure-station">建議最晚進站 · 蘆洲站</div><div class="main-departure"><span class="depart-time" id="next-time">--:--</span><span class="day-tag" id="next-day"></span></div><div class="departure-meta" id="departure-meta"><span class="depart-sub" id="depart-sub">表定 --:-- 關門發車</span><span class="status-pill" id="urgency-pill" data-urgency="ok">時間充裕</span></div><div class="countdown-row"><div class="countdown-label" id="countdown-label">距離最晚進站</div><div><div class="countdown" id="remaining" data-urgency="ok">--<small>分鐘</small></div><div class="exact" id="remaining-exact">--:--</div></div></div><div class="route-swipe-hint">左右滑動切換發車方向</div></div>
+      <aside class="side"><div class="side-top"><div class="side-heading">接下來的班次</div><div class="segmented" role="group" aria-label="查詢時刻類別"><button type="button" id="weekday-button" aria-pressed="false">平日</button><button type="button" id="holiday-button" aria-pressed="false">週末／假日</button></div></div><ol class="following" id="following"></ol><details class="following-more"><summary><span class="collapsed-label">顯示另外兩班</span><span class="expanded-label">收起另外兩班</span></summary><ol class="following" id="following-extra"></ol></details><details class="schedule-section"><summary id="schedule-title">完整時刻表</summary><p class="schedule-caption" id="schedule-caption">蘆洲站往南勢角站 · 表定發車時間</p><div class="schedule-card" id="schedule"></div><div class="legend"><span class="legend-item"><i aria-hidden="true"></i><span id="legend-next">建議搭車班次</span></span><span class="legend-item" id="legend-tight" hidden><i class="tight" aria-hidden="true"></i>即將關門（恐來不及）</span></div></details></aside>
+    </section>
+    </section>
+    <section class="bike-section" id="bikes" aria-labelledby="bike-title" hidden>
+      <div class="bike-heading"><div><h1 id="bike-title">蘆洲站 YouBike 車況</h1><p>五個指定站點 · 資料約每 5 分鐘更新</p></div><button type="button" class="bike-refresh" id="bike-refresh">更新車況</button></div>
+      <section class="bike-card" aria-label="五個指定站點 YouBike 車況"><div class="bike-featured-list" id="bike-featured-list" role="status"><div class="bike-empty">正在讀取站點資料…</div></div></section>
+      <div class="bike-explore"><div class="bike-toolbar"><h3>五個站點地圖</h3></div><div class="bike-map" id="bike-map" aria-label="五個指定 YouBike 站點地圖"></div><p class="bike-note">地圖僅標示上方五站，實際車況以站點為準。資料來源：<a href="https://data.gov.tw/dataset/146969" target="_blank" rel="noopener">新北市政府交通局開放資料</a>。</p></div>
+    </section>
+    <footer id="timetable-footer"><p id="source-luzhou">蘆洲站時刻依您提供的圖片整理。時間為表定發車時間，實際到站與發車可能不同，請以車站資訊為準。</p><p id="source-zhongxiao" hidden>忠孝新生站時刻依<a href="https://web.metro.taipei/img/ALL/timetables/089a.pdf" target="_blank" rel="noopener">臺北捷運官方時刻表</a>（2026 年 8 月 30 日生效）整理，僅列往蘆洲的底線班次，實際發車時間請以車站資訊為準。</p><p>天災、異常事件、大型活動或連續假期等期間，時刻表可能不適用。</p></footer>
+  </main>
+  <script>
+    const weekday = {
+      "06":"00 08 16 23 32 40 47 54","07":"00 07 13 19 25 31 37 42 47 52 58","08":"02 07 12 17 22 28 34 40 46 52 58",
+      "09":"06 15 23 32 41 50 58","10":"08 17 27 37 46 56","11":"06 15 25 35 44 54","12":"04 13 23 33 42 52",
+      "13":"02 11 21 31 40 50","14":"00 09 19 29 38 48 58","15":"07 17 27 36 46 55","16":"01 07 14 19 26 32 38 45 51 57",
+      "17":"04 10 16 23 29 35 42 48 54","18":"01 07 13 20 26 32 39 45 51 58","19":"05 14 23 33 41 50 59",
+      "20":"07 16 25 33 42 51 59","21":"08 17 25 34 43 52","22":"01 10 20 30 41 52","23":"03 15 27 39 51","00":"00"
+    };
+    const holiday = {
+      "06":"00 08 16 24 32 40 49 59","07":"09 18 28 37 47 56","08":"06 16 25 35 44 52","09":"00 09 19 28 37 47 57",
+      "10":"06 16 25 35 44 54","11":"04 13 23 32 42 51","12":"01 11 20 30 39 49 58","13":"08 18 27 37 46 56",
+      "14":"05 15 24 34 44 53","15":"03 12 22 31 41 51","16":"00 10 19 29 38 48 58","17":"07 17 26 36 45 55",
+      "18":"05 14 24 33 43 52","19":"02 11 21 31 40 50 59","20":"09 18 28 38 47 57","21":"06 16 25 35 45 54",
+      "22":"04 13 23 32 42 52","23":"03 15 27 39 51","00":"00"
+    };
+    // 臺北捷運 2026-08-30 時刻表：只取加底線的「往蘆洲」班次。
+    const zhongxiaoWeekday = {
+      "06":"00 12 19 29 39 49 57","07":"05 13 21 29 36 42 48 54","08":"00 07 13 19 25 30 36 42 47 52 57",
+      "09":"02 07 12 17 23 29 35 41 49 58","10":"07 15 24 33 42 50 59","11":"07 17 26 36 46 55",
+      "12":"05 15 24 34 44 53","13":"03 13 22 32 42 51","14":"01 11 20 30 40 49 59",
+      "15":"09 18 28 38 47 57","16":"07 16 26 36 45 52 58","17":"04 11 17 23 30 36 42 49 55",
+      "18":"01 08 14 20 27 33 39 46 52 58","19":"05 11 17 24 30 36 43 49 58","20":"06 15 24 32 41 50 58",
+      "21":"07 16 24 33 42 50 59","22":"08 16 25 34 42 51","23":"00 10 21 33 45 57","00":"09 20 35"
+    };
+    const zhongxiaoHoliday = {
+      "06":"00 12 19 28 38 48 57","07":"06 16 25 35 44 54","08":"04 13 23 32 42 51",
+      "09":"01 10 20 30 39 49 58","10":"08 17 27 36 46 56","11":"05 15 24 34 43 53",
+      "12":"02 12 22 31 41 50","13":"00 09 19 29 38 48 57","14":"07 16 26 36 45 55",
+      "15":"04 14 23 33 43 52","16":"02 11 21 30 40 49 59","17":"09 18 28 37 47 56",
+      "18":"06 16 25 35 44 54","19":"03 13 23 32 42 51","20":"01 10 20 30 39 49 58",
+      "21":"08 17 27 36 46 56","22":"05 15 24 34 43 53","23":"03 12 21 33 45 57","00":"09 20 35"
+    };
+    const routes = {
+      luzhou: {station:"蘆洲站",destination:"南勢角站",weekday,holiday},
+      zhongxiao: {station:"忠孝新生站",destination:"蘆洲站",weekday:zhongxiaoWeekday,holiday:zhongxiaoHoliday}
+    };
+    let selectedRoute = "luzhou";
+    const zone = "Asia/Taipei";
+    const parts = new Intl.DateTimeFormat("en-CA", {timeZone:zone,year:"numeric",month:"2-digit",day:"2-digit",weekday:"short",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"});
+    let manualType = null;
+    let manualTypeDay = null;
+    const BUFFER_STORAGE_KEY = "luzhou_board_buffer_min";
+    const BUFFER_PRESETS = [0, 1, 2, 3, 5];
+    const clampBuffer = value => {
+      const n = Math.round(Number(value));
+      return Number.isFinite(n) ? Math.min(30, Math.max(0, n)) : 2;
+    };
+    let bufferMinutes = (() => {
+      try {
+        const saved = localStorage.getItem(BUFFER_STORAGE_KEY);
+        return saved === null ? 2 : clampBuffer(saved);
+      } catch {
+        return 2;
+      }
+    })();
+    const byId = id => document.getElementById(id);
+    const isLuzhouRoute = () => selectedRoute === "luzhou";
+    function localTime(date) { const p=Object.fromEntries(parts.formatToParts(date).filter(x=>x.type!=="literal").map(x=>[x.type,x.value])); return {year:+p.year,month:+p.month,day:+p.day,hour:+p.hour,minute:+p.minute,second:+p.second,weekday:p.weekday}; }
+    function formatHHMM(ms) { const t=localTime(new Date(ms)); return `${String(t.hour).padStart(2,"0")}:${String(t.minute).padStart(2,"0")}`; }
+    function formatMMSS(totalSeconds) { const s=Math.max(0,totalSeconds); return `${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`; }
+    // 落在平日的國定假日與補假（依行政院人事行政總處辦公日曆表），這些日子採用假日時刻表。
+    // 目前沒有補行上班日；超過清單範圍的日期只依週末判斷，每年需補上新年度的資料。
+    const PUBLIC_HOLIDAYS = new Set([
+      "2026-12-25",
+      "2027-01-01","2027-02-04","2027-02-05","2027-02-08","2027-02-09","2027-02-10","2027-03-01",
+      "2027-04-05","2027-04-06","2027-04-30","2027-06-09","2027-09-15","2027-09-28","2027-10-11",
+      "2027-10-25","2027-12-24","2027-12-31",
+      "2028-01-24","2028-01-25","2028-01-26","2028-01-27","2028-01-28","2028-02-28","2028-04-03",
+      "2028-04-04","2028-05-01","2028-05-29","2028-09-28","2028-10-03","2028-10-10","2028-10-25",
+      "2028-12-25","2029-01-01"
+    ]);
+    const MAKEUP_WORKDAYS = new Set([]);
+    function dateKey(date) { const t=localTime(date); return `${t.year}-${String(t.month).padStart(2,"0")}-${String(t.day).padStart(2,"0")}`; }
+    function dayType(date) {
+      const key=dateKey(date);
+      if(MAKEUP_WORKDAYS.has(key)) return "weekday";
+      if(PUBLIC_HOLIDAYS.has(key)) return "holiday";
+      const w=localTime(date).weekday; return (w==="Sat"||w==="Sun") ? "holiday" : "weekday";
+    }
+    // 營運日在凌晨 3 點換日：00:xx 的末班車仍屬於前一個營運日。
+    function serviceDayStart(date) { return taiwanMidnight(new Date(date.getTime()-3*3600000)); }
+    function taiwanMidnight(date) { const p=localTime(date); return Date.UTC(p.year,p.month-1,p.day)-8*3600000; }
+    function renderBufferControls() {
+      const isPreset = BUFFER_PRESETS.includes(bufferMinutes);
+      document.querySelectorAll("#buffer-bar button[data-buffer]").forEach(btn => {
+        btn.setAttribute("aria-pressed", String(Number(btn.dataset.buffer) === bufferMinutes));
+      });
+      const input = byId("buffer-custom");
+      if (document.activeElement !== input) input.value = isPreset ? "" : String(bufferMinutes);
+      byId("buffer-custom-wrap").setAttribute("data-active", String(!isPreset));
+    }
+    function setBufferMinutes(value, persist=true) {
+      bufferMinutes = clampBuffer(value);
+      if (persist) { try { localStorage.setItem(BUFFER_STORAGE_KEY, String(bufferMinutes)); } catch {} }
+      renderBufferControls();
+      renderRoute();
+      tick();
+    }
+    // 標題文字只在這裡決定：顯示 YouBike 畫面時不能被捷運路線覆蓋。
+    function brandText() {
+      if(!byId("bikes").hidden) return "蘆洲站 · YouBike 車況";
+      const route=routes[selectedRoute];
+      return `${route.station} · 往${route.destination.replace(/站$/,"")}`;
+    }
+    function renderRoute() {
+      const route=routes[selectedRoute];
+      const luzhou=isLuzhouRoute();
+      byId("brand-route").textContent=brandText();
+      byId("buffer-bar").hidden=!luzhou;
+      byId("departure-station").textContent=(luzhou&&bufferMinutes>0)?`建議最晚進站 · ${route.station}`:`表定發車 · ${route.station}`;
+      byId("schedule-caption").textContent=`${route.station}往${route.destination} · 表定發車時間`;
+      byId("route-luzhou").setAttribute("aria-pressed",String(luzhou));
+      byId("route-zhongxiao").setAttribute("aria-pressed",String(!luzhou));
+      byId("source-luzhou").hidden=!luzhou;
+      byId("source-zhongxiao").hidden=luzhou;
+    }
+    function departuresForDay(dayStart,type) {
+      const data=routes[selectedRoute][type];
+      const out=[];
+      for(const [hour,mins] of Object.entries(data)) for(const minute of mins.split(" ")) {
+        const time=dayStart+(hour==="00"?86400000:0)+(+hour*60 + +minute)*60000;
+        out.push({time,label:`${hour}:${minute}`,serviceStart:dayStart,type});
+      }
+      return out;
+    }
+    function getUpcoming(now) {
+      const today=taiwanMidnight(now);
+      return [today-86400000,today,today+86400000]
+        .flatMap(start=>departuresForDay(start,manualType||dayType(new Date(start))))
+        .filter(departure=>departure.time>=now.getTime())
+        .sort((a,b)=>a.time-b.time).slice(0,12);
+    }
+    function renderSchedule(now,next,missedTimes) {
+      const data=routes[selectedRoute][next.type];
+      const rows=[...Object.entries(data).filter(([hour])=>hour!=="00"),["00",data["00"]]];
+      byId("schedule").innerHTML=rows.map(([hour,minutes])=>
+        `<div class="schedule-row"><div class="hour">${hour}</div><div class="minutes">${minutes.split(" ").map(min=>{
+          const label=`${hour}:${min}`;
+          const time=next.serviceStart+(hour==="00"?86400000:0)+(+hour*60 + +min)*60000;
+          const isNext=time===next.time;
+          const isTight=!isNext&&missedTimes.has(time);
+          const cls=isNext?"upcoming":isTight?"tight":time<now.getTime()?"past":"normal";
+          const aria=isNext?`aria-label="建議搭車班次 ${label}"`:isTight?`aria-label="即將關門 ${label}"`:"";
+          return `<span class="minute ${cls}" ${aria}>${min}</span>`;
+        }).join("")}</div></div>`
+      ).join("");
+    }
+    // 依進站緩衝時間挑出推薦班次：有緩衝時跳過已經來不及進站的班次（missed）。
+    function selectDepartures(upcoming,nowMs,bufferMs) {
+      let index=0;
+      if(bufferMs>0){
+        const idx=upcoming.findIndex(d=>d.time-bufferMs>=nowMs);
+        index=idx===-1?upcoming.length-1:idx;
+      }
+      return {next:upcoming[index],following:upcoming.slice(index+1,index+4),missed:upcoming.slice(0,index)};
+    }
+    function renderTightAlert(missed,activeBuffer,nowMs) {
+      const alertEl=byId("tight-alert");
+      alertEl.hidden=missed.length===0;
+      if(alertEl.hidden)return;
+      const first=missed[0];
+      const left=formatMMSS(Math.max(0,Math.ceil((first.time-nowMs)/1000)));
+      alertEl.innerHTML=missed.length===1
+        ? `<strong>${first.label}</strong> 班次剩 <strong>${left}</strong> 發車，已不足 ${activeBuffer} 分鐘進站緩衝，已改推薦下一班`
+        : `<strong>${first.label}</strong> 等 ${missed.length} 班已不足 ${activeBuffer} 分鐘緩衝（最近一班剩 <strong>${left}</strong> 發車），已改推薦可搭班次`;
+    }
+    function urgencyOf(seconds) { return seconds<=120?"urgent":seconds<=300?"warn":"ok"; }
+    // 主倒數卡片：蘆洲路線顯示緊急程度與進站提醒；忠孝新生路線只顯示距離發車的分鐘數。
+    function renderCountdown(luzhou,activeBuffer,next,targetSeconds,departSeconds) {
+      const remEl=byId("remaining");
+      const hasBuffer=activeBuffer>0;
+      byId("departure-meta").hidden=!luzhou;
+      byId("legend-next").textContent=hasBuffer?"建議搭車班次":"目前下一班";
+      if(!luzhou){
+        remEl.setAttribute("data-urgency","ok");
+        byId("countdown-label").textContent="距離發車";
+        remEl.innerHTML=`${Math.ceil(departSeconds/60)}<small>分鐘</small>`;
+        byId("remaining-exact").textContent=formatMMSS(departSeconds);
+        return;
+      }
+      const urgency=urgencyOf(targetSeconds);
+      const pillEl=byId("urgency-pill");
+      pillEl.setAttribute("data-urgency",urgency);
+      pillEl.textContent=urgency==="urgent"
+        ?(hasBuffer?"即將發車，請盡快進站":"即將發車，建議改搭下一班")
+        :urgency==="warn"?"請準備進站":"時間充裕";
+      byId("depart-sub").innerHTML=hasBuffer
+        ? `表定 <strong>${next.label}</strong> 關門發車（提前 ${activeBuffer} 分進站）`
+        : `表定 <strong>${next.label}</strong> 關門發車（建議提早到月台）`;
+      remEl.setAttribute("data-urgency",urgency);
+      byId("countdown-label").textContent=hasBuffer?"距離最晚進站":"距離發車";
+      remEl.innerHTML=targetSeconds<60?`${targetSeconds}<small>秒</small>`:`${Math.ceil(targetSeconds/60)}<small>分鐘</small>`;
+      byId("remaining-exact").textContent=hasBuffer
+        ? `${formatMMSS(targetSeconds)} · 發車剩 ${formatMMSS(departSeconds)}`
+        : formatMMSS(departSeconds);
+    }
+    function followingItem(d,nowMs,bufferMs) {
+      if(bufferMs>0){
+        const boardTime=d.time-bufferMs;
+        const boardMins=Math.max(0,Math.ceil((boardTime-nowMs)/60000));
+        return `<li><span class="following-left"><span>${formatHHMM(boardTime)} 進站</span><span class="following-depart">${d.label} 發車</span></span><span>${boardMins} 分鐘後</span></li>`;
+      }
+      return `<li><span>${d.label}</span><span>${Math.ceil((d.time-nowMs)/60000)} 分鐘後</span></li>`;
+    }
+    function tick() {
+      const now=new Date(); const nowMs=now.getTime(); const p=localTime(now);
+      if(manualType&&manualTypeDay!==serviceDayStart(now)){manualType=null;manualTypeDay=null;}
+      byId("clock").textContent=`${String(p.hour).padStart(2,"0")}:${String(p.minute).padStart(2,"0")}:${String(p.second).padStart(2,"0")}`;
+      const upcoming=getUpcoming(now); if(!upcoming.length)return;
+      const luzhou=isLuzhouRoute();
+      // 進站緩衝只用在蘆洲路線。
+      const activeBuffer=luzhou?bufferMinutes:0;
+      const bufferMs=activeBuffer*60000;
+      const {next,following,missed}=selectDepartures(upcoming,nowMs,bufferMs);
+
+      const targetTime=next.time-bufferMs;
+      const targetSeconds=Math.max(0,Math.ceil((targetTime-nowMs)/1000));
+      const departSeconds=Math.max(0,Math.ceil((next.time-nowMs)/1000));
+      const displayDate=localTime(new Date(targetTime));
+      byId("next-time").textContent=activeBuffer>0?formatHHMM(targetTime):next.label;
+      byId("next-day").textContent=(displayDate.year!==p.year||displayDate.month!==p.month||displayDate.day!==p.day)?"明天":"今天";
+
+      renderTightAlert(missed,activeBuffer,nowMs);
+      renderCountdown(luzhou,activeBuffer,next,targetSeconds,departSeconds);
+      byId("legend-tight").hidden=missed.length===0;
+      byId("following").innerHTML=following.slice(0,1).map(d=>followingItem(d,nowMs,bufferMs)).join("");
+      byId("following-extra").innerHTML=following.slice(1,3).map(d=>followingItem(d,nowMs,bufferMs)).join("");
+      byId("weekday-button").setAttribute("aria-pressed",String(next.type==="weekday"));
+      byId("holiday-button").setAttribute("aria-pressed",String(next.type==="holiday"));
+      const key=`${selectedRoute}|${activeBuffer}|${next.type}|${next.time}|${missed.map(d=>d.time).join(",")}|${p.year}-${p.month}-${p.day}|${p.hour}:${p.minute}`;
+      if(tick.lastKey!==key){renderSchedule(now,next,new Set(missed.map(d=>d.time)));tick.lastKey=key;}
+    }
+    let routeChosenManually=false;
+    function distanceMeters(a,b) {
+      const rad=Math.PI/180;
+      const dLat=(a[0]-b[0])*rad,dLng=(a[1]-b[1])*rad;
+      const h=Math.sin(dLat/2)**2+Math.cos(a[0]*rad)*Math.cos(b[0]*rad)*Math.sin(dLng/2)**2;
+      return 6371000*2*Math.atan2(Math.sqrt(h),Math.sqrt(1-h));
+    }
+    let locating=false;
+    let locationRequestId=0;
+    let hasLocationFix=false;
+    let lastLocatedAt=0;
+    const locationRefreshMs=10*60*1000;
+    const locationIndicator=(failed)=>{
+      const indicator=byId("location-indicator");
+      const label=failed?"定位更新失敗，沿用上次位置":"已取得定位";
+      indicator.setAttribute("data-location-state",failed?"error":"ok");
+      indicator.setAttribute("aria-label",label);
+      indicator.title=label;
+    };
+    // 已定位過時預設隱藏整列；forceShow 用在需要使用者重新操作的情況（例如權限被重設）。
+    const locationStatus=(message,help="",forceShow=false)=>{
+      byId("location-status").textContent=message;
+      byId("location-help").textContent=help;
+      byId("location-row").hidden=hasLocationFix&&!forceShow;
+      byId("location-help").hidden=(hasLocationFix&&!forceShow)||!help;
+      byId("location-indicator").hidden=!hasLocationFix;
+    };
+    async function locationPermission() {
+      try{return (await navigator.permissions.query({name:"geolocation"})).state;}
+      catch{return null;}
+    }
+    function locationPolicyBlocked() {
+      const policy=document.permissionsPolicy||document.featurePolicy;
+      return policy?.allowsFeature?.("geolocation")===false;
+    }
+    const permissionHelp="手機定位開啟後，仍需在瀏覽器的「網站資訊 → 權限 → 位置」允許本網站，若已安裝成 App，也請檢查該 App 或 Chrome 的位置權限。";
+    function requestLocation() {
+      if(!navigator.geolocation){if(hasLocationFix)locationIndicator(true);locationStatus("此瀏覽器不支援定位，維持原本順序");byId("location-button").hidden=true;return;}
+      if(locationPolicyBlocked()){if(hasLocationFix)locationIndicator(true);locationStatus("目前開啟此頁的瀏覽器視窗禁止定位", "請在手機瀏覽器直接開啟網站，再允許網站使用位置。");return;}
+      if(locating)return;
+      const requestId=++locationRequestId;
+      locating=true;
+      byId("location-button").disabled=true;
+      locationStatus("正在取得位置…");
+      navigator.geolocation.getCurrentPosition(position=>{
+        if(requestId!==locationRequestId)return;
+        locating=false;
+        byId("location-button").disabled=false;
+        const current=[position.coords.latitude,position.coords.longitude];
+        if(!current.every(Number.isFinite)){if(hasLocationFix)locationIndicator(true);locationStatus("無法取得有效位置，維持原本順序");return;}
+        hasLocationFix=true;
+        lastLocatedAt=Date.now();
+        locationIndicator(false);
+        byId("location-button").hidden=true;
+        window.luzhouLocation=current;
+        const luzhou=[25.091554,121.464471],zhongxiao=[25.0423,121.5329];
+        if(!routeChosenManually){selectedRoute=distanceMeters(current,luzhou)<=distanceMeters(current,zhongxiao)?"luzhou":"zhongxiao";renderRoute();tick();}
+        locationStatus("");
+        window.dispatchEvent(new CustomEvent("luzhou:location",{detail:{lat:current[0],lng:current[1]}}));
+      },async error=>{
+        if(requestId!==locationRequestId)return;
+        locating=false;
+        byId("location-button").disabled=false;
+        if(hasLocationFix){
+          locationIndicator(true);
+          locationStatus("暫時無法更新位置，保留上次排序");
+          return;
+        }
+        if(locationPolicyBlocked()){locationStatus("目前開啟此頁的瀏覽器視窗禁止定位", "請在手機瀏覽器直接開啟網站，再允許網站使用位置。");return;}
+        if(error.code===1){
+          const permission=await locationPermission();
+          if(requestId!==locationRequestId)return;
+          locationStatus(permission==="granted"?"網站已有定位權限，但瀏覽器或裝置仍拒絕提供位置":"網站定位遭拒絕，請檢查網站位置權限",permissionHelp);
+        }else if(error.code===3){
+          locationStatus("定位逾時，請按「使用定位」重試","請確認裝置定位服務與網路訊號，室內定位可能需要較長時間。");
+        }else{
+          locationStatus("裝置暫時無法提供位置，請稍後重試","請確認裝置定位服務與網路訊號。");
+        }
+      },{enableHighAccuracy:true,timeout:12000,maximumAge:60000});
+    }
+    async function initializeLocation() {
+      if(!navigator.geolocation){requestLocation();return;}
+      if(locationPolicyBlocked()){locationStatus("目前開啟此頁的瀏覽器視窗禁止定位", "請在手機瀏覽器直接開啟網站，再允許網站使用位置。");return;}
+      const permission=await locationPermission();
+      if(permission==="granted")requestLocation();
+      else if(permission==="denied")locationStatus("網站定位遭拒絕，請檢查網站位置權限",permissionHelp);
+    }
+    byId("location-button").addEventListener("click",()=>{routeChosenManually=false;requestLocation();});
+    document.addEventListener("visibilitychange",async()=>{
+      if(document.hidden||!hasLocationFix||locating||Date.now()-lastLocatedAt<locationRefreshMs)return;
+      const permission=await locationPermission();
+      if(document.hidden||locating)return;
+      // 只在已允許時自動更新位置，避免跳出使用者沒要求的權限詢問。
+      // permission 為 null 代表瀏覽器不支援查詢權限，既然先前已成功定位過，就照舊更新。
+      if(permission==="granted"||permission===null){requestLocation();return;}
+      locationIndicator(true);
+      // 已定位過時定位列預設隱藏，這裡強制顯示，讓使用者知道位置不會再更新、以及怎麼重新開啟。
+      if(permission==="denied"){locationStatus("網站定位遭拒絕，保留上次排序",permissionHelp,true);return;}
+      byId("location-button").hidden=false;
+      locationStatus("網站定位權限已重設，保留上次排序。如需更新請按「使用定位」","",true);
+    });
+    byId("route-luzhou").addEventListener("click",()=>{routeChosenManually=true;selectedRoute="luzhou";renderRoute();tick();});
+    byId("route-zhongxiao").addEventListener("click",()=>{routeChosenManually=true;selectedRoute="zhongxiao";renderRoute();tick();});
+    document.querySelectorAll("#buffer-bar button[data-buffer]").forEach(btn=>{
+      btn.addEventListener("click",()=>setBufferMinutes(btn.dataset.buffer));
+    });
+    const customBufferInput=byId("buffer-custom");
+    customBufferInput.addEventListener("input",()=>{
+      if(customBufferInput.value==="")return;
+      setBufferMinutes(customBufferInput.value);
+      // 超出範圍或非整數時，立刻把實際採用的值寫回欄位，避免顯示與計算不一致。
+      if(Number(customBufferInput.value)!==bufferMinutes) customBufferInput.value=String(bufferMinutes);
+    });
+    customBufferInput.addEventListener("blur",()=>renderBufferControls());
+    // 再按一次目前手動選的類別即恢復自動判斷；跨日時也會自動恢復。
+    function setManualType(type) {
+      manualType=manualType===type?null:type;
+      manualTypeDay=manualType?serviceDayStart(new Date()):null;
+      tick();
+    }
+    byId("weekday-button").addEventListener("click",()=>setManualType("weekday"));
+    byId("holiday-button").addEventListener("click",()=>setManualType("holiday"));
+    renderBufferControls();renderRoute();tick();setInterval(tick,1000);
+    function showView(view,updateUrl=false) {
+      const bikes=view==="bikes";
+      byId("view-tabs").setAttribute("data-view",bikes?"bikes":"metro");
+      byId("metro-panel").hidden=bikes;
+      byId("bikes").hidden=!bikes;
+      byId("timetable-footer").hidden=bikes;
+      byId("view-metro").setAttribute("aria-pressed",String(!bikes));
+      byId("view-bikes").setAttribute("aria-pressed",String(bikes));
+      byId("brand-route").textContent=brandText();
+      if(updateUrl) history.replaceState(history.state,"",bikes?"#bikes":location.pathname+location.search);
+      if(bikes) window.dispatchEvent(new Event("luzhou:bikes-shown"));
+    }
+    // Only the departure card handles mobile swipes; page views use the bottom bar.
+    function installMobileSwipes(surface) {
+      let gesture=null;
+      const excluded="button,a,input,select,textarea,summary,label,#bike-map,.leaflet-container";
+      surface.addEventListener("touchstart",event=>{
+        gesture=null;
+        if(!window.matchMedia("(max-width: 750px)").matches||event.touches.length!==1)return;
+        if(event.target.closest(excluded)||!event.target.closest(".next-card"))return;
+        const point=event.touches[0];
+        gesture={id:point.identifier,x:point.clientX,y:point.clientY,time:event.timeStamp,
+          axis:null};
+      },{passive:true});
+      surface.addEventListener("touchmove",event=>{
+        if(!gesture)return;
+        if(event.touches.length!==1){gesture=null;return;}
+        const point=event.touches[0];
+        if(point.identifier!==gesture.id){gesture=null;return;}
+        const dx=Math.abs(point.clientX-gesture.x),dy=Math.abs(point.clientY-gesture.y);
+        if(!gesture.axis&&Math.max(dx,dy)>10)gesture.axis=dx>dy*1.3?"horizontal":"vertical";
+        if(gesture.axis==="vertical"){gesture=null;return;}
+        if(gesture.axis==="horizontal"&&event.cancelable)event.preventDefault();
+      },{passive:false});
+      surface.addEventListener("touchend",event=>{
+        const swipe=gesture;gesture=null;
+        if(!swipe||event.touches.length||!window.matchMedia("(max-width: 750px)").matches)return;
+        const point=Array.from(event.changedTouches).find(point=>point.identifier===swipe.id);
+        if(!point)return;
+        const dx=point.clientX-swipe.x,dy=point.clientY-swipe.y;
+        if(Math.abs(dx)<55||Math.abs(dx)<Math.abs(dy)*1.3||event.timeStamp-swipe.time>800)return;
+        routeChosenManually=true;
+        selectedRoute=dx<0?"zhongxiao":"luzhou";
+        renderRoute();tick();
+      },{passive:true});
+      surface.addEventListener("touchcancel",()=>{gesture=null;},{passive:true});
+    }
+    installMobileSwipes(byId("swipe-surface"));
+    byId("view-metro").addEventListener("click",()=>showView("metro",true));
+    byId("view-bikes").addEventListener("click",()=>showView("bikes",true));
+    window.addEventListener("hashchange",()=>showView(location.hash==="#bikes"?"bikes":"metro"));
+    showView(location.hash==="#bikes"?"bikes":"metro");
+    if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
+    window.addEventListener("load",initializeLocation);
+  </script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
+  <script src="/bikes.js?v=17" defer></script>
+</body>
+</html>
+

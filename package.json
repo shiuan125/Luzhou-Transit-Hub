@@ -1,0 +1,12 @@
+{
+  "name": "luzhou-transit-hub",
+  "version": "1.0.0",
+  "description": "蘆洲站班次與 YouBike 車況（中和新蘆線時刻倒數與周邊 YouBike 2.0 即時車況）",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

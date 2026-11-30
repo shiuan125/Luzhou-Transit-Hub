@@ -1,0 +1,16 @@
+{
+  "id": "/",
+  "name": "蘆洲站下一班列車",
+  "short_name": "蘆洲班次",
+  "description": "蘆洲站往南勢角站表定班次、下一班倒數與周邊 YouBike 車況。",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#edf2f8",
+  "theme_color": "#172b48",
+  "lang": "zh-Hant",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
