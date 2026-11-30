@@ -1,4 +1,4 @@
-const CACHE_NAME = "luzhou-timetable-v38";
+const CACHE_NAME = "luzhou-timetable-v39";
 const ASSETS = ["/", "/index.html", "/bikes.js?v=18", "/manifest.webmanifest", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/apple-touch-icon.png"];
 
 const BIKES_CACHE_KEY = "/bikes.js";
