@@ -712,7 +712,13 @@ svg.leaflet-image-layer.leaflet-interactive path {
 </style>
   <style>
     .view-tabs svg{display:none;width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-    .route-swipe-hint{display:none;font-size:12px;color:#bdcbe0;margin-top:16px}
+    .route-swipe-hint{display:none;font-size:12px;color:#bdcbe0}
+    .card-actions{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 14px;margin-top:16px}
+    .walk-link{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:7px 13px;border-radius:11px;background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.22);color:#fff;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap;transition:background .15s}
+    .walk-link:hover{background:rgba(255,255,255,.18)}
+    .walk-link:active{background:rgba(255,255,255,.24)}
+    .walk-link:focus-visible{outline:3px solid #f6c349;outline-offset:3px}
+    .walk-link svg{width:15px;height:15px;flex-shrink:0;fill:none;stroke:#f6c349;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
     @media(max-width:750px){
       main{padding-bottom:calc(116px + env(safe-area-inset-bottom,0px))}
       .location-row{margin-top:0}
@@ -759,7 +765,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     <div class="title-row"><h1>下一班列車</h1></div>
     <div class="route-switch" role="group" aria-label="發車方向"><button type="button" id="route-luzhou" aria-pressed="true">蘆洲 → 南勢角</button><button type="button" id="route-zhongxiao" aria-pressed="false">忠孝新生 → 蘆洲</button></div>
     <section class="board" aria-label="下一班與後續班次">
-      <div class="next-card"><div class="tight-alert" id="tight-alert" role="status" hidden></div><div class="eyebrow" id="departure-station">建議最晚進站 · 蘆洲站</div><div class="main-departure"><span class="depart-time" id="next-time">--:--</span><span class="day-tag" id="next-day"></span></div><div class="departure-meta" id="departure-meta"><span class="depart-sub" id="depart-sub">表定 --:-- 關門發車</span><span class="status-pill" id="urgency-pill" data-urgency="ok">時間充裕</span></div><div class="countdown-row"><div class="countdown-label" id="countdown-label">距離最晚進站</div><div><div class="countdown" id="remaining" data-urgency="ok">--<small>分鐘</small></div><div class="exact" id="remaining-exact">--:--</div></div></div><div class="route-swipe-hint">左右滑動切換發車方向</div></div>
+      <div class="next-card"><div class="tight-alert" id="tight-alert" role="status" hidden></div><div class="eyebrow" id="departure-station">建議最晚進站 · 蘆洲站</div><div class="main-departure"><span class="depart-time" id="next-time">--:--</span><span class="day-tag" id="next-day"></span></div><div class="departure-meta" id="departure-meta"><span class="depart-sub" id="depart-sub">表定 --:-- 關門發車</span><span class="status-pill" id="urgency-pill" data-urgency="ok">時間充裕</span></div><div class="countdown-row"><div class="countdown-label" id="countdown-label">距離最晚進站</div><div><div class="countdown" id="remaining" data-urgency="ok">--<small>分鐘</small></div><div class="exact" id="remaining-exact">--:--</div></div></div><div class="card-actions"><a class="walk-link" id="station-walk-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=25.091554%2C121.464471&amp;travelmode=walking" target="_blank" rel="noopener" aria-label="開啟 Google 地圖步行導航至捷運蘆洲站"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-4.4 7-11a7 7 0 1 0-14 0c0 6.6 7 11 7 11Z"/><circle cx="12" cy="11" r="2.5"/></svg><span id="station-walk-label">步行到蘆洲站</span><span aria-hidden="true">↗</span></a><div class="route-swipe-hint">左右滑動切換發車方向</div></div></div>
       <aside class="side"><div class="side-top"><div class="side-heading">接下來的班次</div><div class="segmented" role="group" aria-label="查詢時刻類別"><button type="button" id="weekday-button" aria-pressed="false">平日</button><button type="button" id="holiday-button" aria-pressed="false">週末／假日</button></div></div><ol class="following" id="following"></ol><details class="following-more"><summary><span class="collapsed-label">顯示另外兩班</span><span class="expanded-label">收起另外兩班</span></summary><ol class="following" id="following-extra"></ol></details><details class="schedule-section"><summary id="schedule-title">完整時刻表</summary><p class="schedule-caption" id="schedule-caption">蘆洲站往南勢角站 · 表定發車時間</p><div class="schedule-card" id="schedule"></div><div class="legend"><span class="legend-item"><i aria-hidden="true"></i><span id="legend-next">建議搭車班次</span></span><span class="legend-item" id="legend-tight" hidden><i class="tight" aria-hidden="true"></i>即將關門（恐來不及）</span></div></details></aside>
     </section>
     </section>
@@ -803,9 +809,10 @@ svg.leaflet-image-layer.leaflet-interactive path {
       "21":"08 17 27 36 46 56","22":"05 15 24 34 43 53","23":"03 12 21 33 45 57","00":"09 20 35"
     };
     const routes = {
-      luzhou: {station:"蘆洲站",destination:"南勢角站",weekday,holiday},
-      zhongxiao: {station:"忠孝新生站",destination:"蘆洲站",weekday:zhongxiaoWeekday,holiday:zhongxiaoHoliday}
+      luzhou: {station:"蘆洲站",destination:"南勢角站",coords:[25.091554,121.464471],weekday,holiday},
+      zhongxiao: {station:"忠孝新生站",destination:"蘆洲站",coords:[25.0423,121.5329],weekday:zhongxiaoWeekday,holiday:zhongxiaoHoliday}
     };
+    const walkDirectionsUrl = coords => `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${coords[0]},${coords[1]}`)}&travelmode=walking`;
     let selectedRoute = "luzhou";
     const zone = "Asia/Taipei";
     const parts = new Intl.DateTimeFormat("en-CA", {timeZone:zone,year:"numeric",month:"2-digit",day:"2-digit",weekday:"short",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"});
@@ -858,6 +865,10 @@ svg.leaflet-image-layer.leaflet-interactive path {
       byId("route-zhongxiao").setAttribute("aria-pressed",String(!luzhou));
       byId("source-luzhou").hidden=!luzhou;
       byId("source-zhongxiao").hidden=luzhou;
+      const walkLink=byId("station-walk-link");
+      walkLink.href=walkDirectionsUrl(route.coords);
+      walkLink.setAttribute("aria-label",`開啟 Google 地圖步行導航至捷運${route.station}`);
+      byId("station-walk-label").textContent=`步行到${route.station}`;
     }
     function departuresForDay(dayStart,type) {
       const data=routes[selectedRoute][type];
@@ -1030,8 +1041,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
         locationIndicator(false);
         byId("location-button").hidden=true;
         window.luzhouLocation=current;
-        const luzhou=[25.091554,121.464471],zhongxiao=[25.0423,121.5329];
-        if(!routeChosenManually){selectedRoute=distanceMeters(current,luzhou)<=distanceMeters(current,zhongxiao)?"luzhou":"zhongxiao";renderRoute();tick();}
+        if(!routeChosenManually){selectedRoute=distanceMeters(current,routes.luzhou.coords)<=distanceMeters(current,routes.zhongxiao.coords)?"luzhou":"zhongxiao";renderRoute();tick();}
         locationStatus("");
         window.dispatchEvent(new CustomEvent("luzhou:location",{detail:{lat:current[0],lng:current[1]}}));
       },async error=>{
